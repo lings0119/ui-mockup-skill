@@ -1,0 +1,19 @@
+# ===== 個人檔案：不上傳到 GitHub =====
+# 自己的案例、截圖、輸出圖片和個人配色
+mockups/
+# 作品集樣品
+reference/
+# 開發交接說明（含個人電腦路徑）
+HANDOFF.md
+
+# ===== 系統自動產生的檔案 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.vscode/
+.claude/
+
+# 打包好的 ZIP（上傳網頁版用，不放進 GitHub）
+dist/

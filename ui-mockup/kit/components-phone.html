@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>零件總覽（手機）</title>
+<!-- 零件總覽：手機框的用法。網址參數：?t=light 或 ?t=dark；?v=before 或 ?v=after -->
+<link rel="stylesheet" href="theme.example.css" />
+<link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+<div class="stage-head"><span class="stage-tag"></span><span class="stage-name">App Name</span></div>
+<div class="phone-stage">
+  <div class="stage-info">
+    <span class="bar text" style="width:120px"></span>
+    <span class="bar" style="width:160px"></span>
+    <span class="bar" style="width:120px"></span>
+  </div>
+
+  <div class="phone">
+    <span class="island"></span>
+    <div class="status"><span>9:41</span></div>
+    <div class="content">
+      <div class="row"><span class="h-sub">頁面標題</span><span class="grow"></span><span class="avatar sm round"></span></div>
+      <div class="input"><span class="icon-search"></span><span class="bar" style="width:120px"></span></div>
+      <div class="row" style="gap:6px">
+        <span class="chip big on">全部</span><span class="chip big ok">正常</span><span class="chip big err">錯誤</span>
+      </div>
+      <div class="card err" id="first">
+        <div class="row top"><span class="avatar"></span><div class="col grow"><span class="bar text" style="width:110px"></span><span class="chip err">錯誤</span></div></div>
+        <span class="bar err" style="width:220px"></span>
+      </div>
+      <div id="list" class="col" style="gap:12px"></div>
+    </div>
+    <div class="tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="home-bar"></div>
+  </div>
+</div>
+
+<script src="mockup.js"></script>
+<script>
+  // 用 MK.times + MK.len 產生多張卡片，長度固定不會每次變
+  document.getElementById("list").innerHTML = MK.times(4, i => `
+    <div class="card">
+      <div class="row top"><span class="avatar"></span>
+        <div class="col grow">${MK.bar(MK.len(i, 80, 140), "text")}<span class="chip ok">正常</span></div>
+      </div>
+      ${MK.bar(MK.len(i, 160, 240))}
+    </div>`);
+  MK.note(1, "#first");
+</script>
+</body>
+</html>

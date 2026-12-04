@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>範例：側欄＋卡片列表</title>
+<!-- 版型範例：上方說明橫幅 + 搜尋列 + 左側篩選側欄 + 右側卡片格狀
+     使用方式：複製到 mockups/<案例>.html，再把下面三個路徑改成
+       theme.css、kit/mockup.css、kit/mockup.js
+     網址參數：?v=before | after，?t=light | dark，?notes=0 -->
+<link rel="stylesheet" href="../theme.example.css" />
+<link rel="stylesheet" href="../mockup.css" />
+<style>
+  /* 這個版型自己的排法（只用主題變數，不寫死顏色） */
+  .ring { width: 20px; height: 20px; border: 1.5px solid var(--bar-strong); border-radius: 50%; flex: none; }
+  .banner { display: flex; align-items: center; gap: 28px; padding: 14px 18px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; flex: 1; }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%; flex: none; text-align: center;
+    background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent);
+    font: 600 12px/22px var(--font-sans);
+  }
+  .layout { display: grid; grid-template-columns: 196px 1fr; gap: 14px; flex: 1; min-height: 0; }
+  .layout .sidebar { width: auto; gap: 10px; padding: 16px 14px; }
+  .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bar-strong); flex: none; }
+  .nav-item.active .dot { background: var(--accent); }
+  .main { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="stage-head"><span class="stage-tag"></span><span class="stage-name">App Name</span></div>
+<div class="window">
+  <div class="chrome"><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="content" id="content"></div>
+</div>
+
+<script src="../mockup.js"></script>
+<script>
+  const C = document.getElementById("content");
+  const { bar, len, times } = MK;
+
+  // 卡片：依截圖調整數量、狀態標籤和內容
+  // 要做 Before／After 時，用 MK.view === "after" 分成兩種畫法（兩邊用同一套零件）
+  const status = MK.view === "after"
+    ? ["err", "ok", "ok", "warn", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"]
+    : Array(12).fill("ok");
+  const label = { ok: "正常", warn: "處理中", err: "錯誤" };
+
+  const cards = status.map((s, i) => `
+    <div class="card ${s === "ok" ? "" : s}" ${i === 0 ? 'id="first"' : ""}>
+      <div class="row">
+        <span class="icon"></span>
+        <div class="col grow">${bar(len(i, 60, 110), "strong")}${i % 3 === 1 ? bar(40) : ""}</div>
+        <span class="chip ${s}">${label[s]}</span>
+        <span class="more v"><i></i><i></i><i></i></span>
+      </div>
+      <div class="divider"></div>
+      <div class="row">${i % 4 === 0 ? '<span class="tagpill" style="width:34px"></span>' : ""}${bar(44)}<span class="grow"></span>${bar(len(i, 46, 70))}</div>
+    </div>`).join("");
+
+  C.innerHTML = `
+    <!-- 頁面標題列 -->
+    <div class="row"><span class="t-label">頁面標題</span>${bar(210)}<span class="grow"></span><span class="ring"></span></div>
+
+    <!-- 說明橫幅（三個步驟）；截圖沒有就整段拿掉 -->
+    <div class="box banner" id="banner">
+      <div class="col" style="width:110px">${bar(78, "text")}${bar(64)}</div>
+      ${[1, 2, 3].map(n => `<div class="step"><span class="step-num">${n}</span><div class="col">${bar(len(n, 60, 80), "strong")}${bar(len(n, 90, 120))}</div></div>`).join("")}
+      <span style="color:var(--muted)">${MK.icon("close", 18)}</span>
+    </div>
+
+    <!-- 搜尋列 + 主要按鈕 -->
+    <div class="row">
+      <div class="input grow"><span class="icon-search"></span>${bar(170)}</div>
+      <div class="btn">+ ${bar(56)}</div>
+    </div>
+
+    <div class="layout">
+      <!-- 左側：分類 + 勾選篩選 -->
+      <aside class="sidebar card-style" id="side">
+        <div class="row">${bar(36, "text")}<span class="grow"></span>${bar(24)}</div>
+        <div class="col" style="gap:4px;margin-top:4px">${bar(56, "strong")}${bar(96)}</div>
+        ${[62, 44, 44, 52].map((w, i) => `<div class="nav-item outlined ${i === 0 ? "active" : ""}"><span class="dot"></span>${bar(w, i ? "strong" : "")}<span class="grow"></span>${bar(16)}</div>`).join("")}
+        <div class="divider" style="margin:6px 0"></div>
+        ${bar(30, "strong")}
+        <div class="input" style="height:28px">${bar(60)}</div>
+        ${times(7, i => `<div class="row" style="height:24px;padding:0 10px"><span class="check"></span>${bar(len(i, 28, 92), "strong")}<span class="grow"></span>${bar(10)}</div>`)}
+      </aside>
+
+      <!-- 右側：工具列 + 卡片格狀 -->
+      <div class="main">
+        <div class="row">
+          ${bar(84, "text")}${bar(120)}<span class="grow"></span>
+          ${bar(28)}${bar(52, "strong")}${bar(28)}${bar(40)}
+          <div class="seg"><span class="on"><i></i></span><span><i></i></span></div>
+        </div>
+        <div class="grid" id="grid">${cards}</div>
+      </div>
+    </div>`;
+
+  // 編號標記：標在改動處（不需要就刪掉）
+  MK.note(1, MK.view === "after" ? "#first" : "#grid");
+</script>
+</body>
+</html>

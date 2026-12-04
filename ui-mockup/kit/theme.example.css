@@ -1,0 +1,80 @@
+/* =========================================================
+   theme.example.css — 配色範本
+   使用方式：複製成 mockups/theme.css，再改成自己的顏色。
+   只要改這個檔案，所有案例的顏色和字型都會一起換。
+   ========================================================= */
+
+/* 字型：英文 Geist、中文 Noto Sans TC（輸出時需要網路） */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=block");
+
+/* ---------- 淺色主題 ---------- */
+:root, .light {
+  /* 字型 */
+  --font-sans: "Geist", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* 外圍背景（視窗外面的漸層） */
+  --canvas-a: #f2f3f5;
+  --canvas-b: #e3e6eb;
+
+  /* 介面底色與線條 */
+  --surface: #ffffff;          /* 視窗、卡片底色 */
+  --surface-2: #f6f7f9;        /* 次要底色：表頭、側欄 */
+  --line: #e3e5e9;             /* 邊框、分隔線 */
+
+  /* 灰色色塊（代替文字） */
+  --bar: #e5e7eb;              /* 一般內容 */
+  --bar-strong: #cdd1d8;       /* 比較重要的內容 */
+
+  /* 文字 */
+  --text: #18181b;
+  --muted: #6b7280;
+
+  /* 主色：按鈕、選取狀態 */
+  --accent: #0f766e;
+  --on-accent: #ffffff;        /* 主色上面的文字顏色 */
+
+  /* 狀態色 */
+  --ok: #16a34a;
+  --warn: #d97706;
+  --err: #dc2626;
+  --info: #2563eb;
+  --neutral: #71717a;
+
+  /* 其他 */
+  --avatar: #b9bec7;           /* 頭像、縮圖方塊 */
+  --note: #f05a28;             /* 編號標記 ①②③ */
+  --shadow: 0 24px 60px rgba(20, 24, 32, .12);
+
+  /* 圓角 */
+  --radius-window: 18px;
+  --radius: 10px;
+}
+
+/* ---------- 深色主題 ---------- */
+.dark {
+  --canvas-a: #0d0f13;
+  --canvas-b: #1b1e25;
+
+  --surface: #16181d;
+  --surface-2: #1c1f26;
+  --line: #2a2e37;
+
+  --bar: #2a2e37;
+  --bar-strong: #3c414c;
+
+  --text: #ececef;
+  --muted: #8b909a;
+
+  --accent: #2dd4bf;
+  --on-accent: #0b1414;
+
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --err: #f87171;
+  --info: #60a5fa;
+  --neutral: #9097a3;
+
+  --avatar: #3c414c;
+  --note: #ff7a50;
+  --shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}

@@ -1,0 +1,269 @@
+/* =========================================================
+   mockup.css — 共用零件
+   顏色、字型、圓角全部來自 theme.css 的變數，這裡不寫死顏色。
+   零件長什麼樣子，可以打開 kit/components.html 看。
+   ========================================================= */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- 畫布：輸出圖片的範圍 ---------- */
+html, body {
+  width: var(--canvas-w, 1185px);
+  height: var(--canvas-h, 900px);
+  overflow: hidden;
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: radial-gradient(120% 90% at 0% 0%, var(--canvas-b), var(--canvas-a) 60%);
+  padding: var(--canvas-pad, 36px 64px 56px);
+  display: flex; flex-direction: column; gap: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 視窗上方的標籤列（在視窗外面） ---------- */
+/* 用法：<div class="stage-head"><span class="stage-tag"></span><span class="stage-name">標題</span></div>
+   .stage-tag 留空，會自動填入 Before / After；單張圖不需要 .stage-tag */
+.stage-head { display: flex; align-items: center; gap: 14px; flex: none; height: 34px; }
+.stage-tag {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 99px;
+  font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--bar-strong); color: var(--text);
+}
+[data-view="after"] .stage-tag { background: var(--accent); color: var(--on-accent); }
+.stage-name { font-size: 18px; font-weight: 600; }
+
+/* ---------- 視窗外框（桌面版，所有案例共用） ---------- */
+.window {
+  position: relative; flex: 1; min-height: 0;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-window); box-shadow: var(--shadow);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.chrome {
+  display: flex; align-items: center; gap: 14px; flex: none;
+  height: 36px; padding: 0 18px; border-bottom: 1px solid var(--line);
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--bar-strong); }
+.chrome .name { font-weight: 600; font-size: 13px; }
+.tag {
+  margin-left: auto; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px;
+}
+.content {
+  flex: 1; min-height: 0; overflow: hidden;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
+}
+.content > * { flex-shrink: 0; } /* 內容太多時從底部切掉，不要把元件壓扁 */
+/* 視窗內左右分欄：側欄 + 主要內容 */
+.split { flex: 1; min-height: 0; display: flex; }
+.split > .content { flex: 1; }
+
+/* ---------- 手機框 ---------- */
+.phone-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 56px; }
+.stage-info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 220px; }
+.phone {
+  position: relative; flex: none;
+  width: var(--phone-w, 370px); height: 100%;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 46px; box-shadow: var(--shadow), inset 0 0 0 6px var(--surface-2);
+  overflow: hidden; display: flex; flex-direction: column; padding: 6px;
+}
+.phone .status {
+  height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 26px; font-size: 13px; font-weight: 600;
+}
+.phone .status::after { content: ""; width: 44px; height: 10px; border-radius: 99px; background: var(--bar-strong); }
+.phone .island {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  width: 96px; height: 26px; border-radius: 99px; background: #0b0c0f; /* 鏡頭區，實體是黑色 */
+}
+.phone .content { padding: 12px 18px; }
+.phone .home-bar { height: 22px; flex: none; display: grid; place-items: center; }
+.phone .home-bar::before { content: ""; width: 120px; height: 5px; border-radius: 99px; background: var(--bar-strong); }
+.tabbar {
+  flex: none; display: flex; justify-content: space-around; align-items: center;
+  height: 58px; border-top: 1px solid var(--line);
+}
+.tabbar i { width: 22px; height: 22px; border-radius: 7px; background: var(--bar-strong); }
+.tabbar i.on { background: var(--accent); }
+
+/* ---------- 排版工具 ---------- */
+.row { display: flex; align-items: center; gap: 10px; }
+.row.top { align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 7px; }
+.grow { flex: 1; min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--gap, 12px); }
+.grid > * { min-width: 0; overflow: hidden; } /* 色塊太長時切掉，不要把欄位撐寬 */
+.divider { height: 1px; background: var(--line); flex: none; }
+.vdivider { width: 1px; align-self: stretch; background: var(--line); flex: none; }
+
+/* ---------- 文字 ---------- */
+.h-title { font-size: 22px; font-weight: 700; }
+.h-sub { font-size: 16px; font-weight: 600; }
+.t-label { font-size: 13px; font-weight: 700; }
+.t-small { font-size: 12px; color: var(--muted); }
+
+/* ---------- 色塊：代替文字 ---------- */
+.bar { display: block; height: 8px; border-radius: 99px; background: var(--bar); flex: none; max-width: 100%; }
+.bar.strong { background: var(--bar-strong); }
+.bar.text { height: 10px; background: var(--text); opacity: .85; }      /* 標題、重點文字 */
+.bar.title { height: 14px; background: var(--text); opacity: .85; }     /* 大標題 */
+.bar.accent { background: var(--accent); opacity: .75; }
+.bar.ok { background: var(--ok); opacity: .55; }
+.bar.warn { background: var(--warn); opacity: .55; }
+.bar.err { background: var(--err); opacity: .55; }
+
+/* ---------- 容器 ---------- */
+.box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.card.ok   { border-color: color-mix(in srgb, var(--ok) 55%, transparent);   background: color-mix(in srgb, var(--ok) 5%, var(--surface)); }
+.card.warn { border-color: color-mix(in srgb, var(--warn) 55%, transparent); background: color-mix(in srgb, var(--warn) 5%, var(--surface)); }
+.card.err  { border-color: color-mix(in srgb, var(--err) 55%, transparent);  background: color-mix(in srgb, var(--err) 6%, var(--surface)); }
+.card.selected { border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.panel { background: var(--surface-2); border-radius: var(--radius); padding: 14px; }
+
+/* ---------- 圖示類小方塊 ---------- */
+.avatar { width: 36px; height: 36px; border-radius: 9px; background: var(--avatar); flex: none; }
+.avatar.sm { width: 26px; height: 26px; border-radius: 7px; }
+.avatar.round { border-radius: 50%; }
+.icon { width: 30px; height: 30px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); flex: none; }
+.icon.sm { width: 18px; height: 18px; border-radius: 5px; }
+.icon.gray { background: var(--bar); }
+.thumb { border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); flex: none; }
+.tagpill { height: 18px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); flex: none; }
+.more { display: flex; gap: 3px; flex: none; }
+.more.v { flex-direction: column; }
+.more i { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+.icon-search { width: 11px; height: 11px; border: 2px solid var(--muted); border-radius: 50%; flex: none; }
+.icon-close { color: var(--muted); font-size: 15px; line-height: 1; flex: none; }
+.caret { color: var(--muted); font-size: 10px; flex: none; }
+.filter-icon { width: 16px; display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none; }
+.filter-icon i { height: 2px; border-radius: 2px; background: var(--muted); }
+.filter-icon i:nth-child(1) { width: 16px; } .filter-icon i:nth-child(2) { width: 11px; } .filter-icon i:nth-child(3) { width: 6px; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px;
+  border-radius: 9px; background: var(--accent); color: var(--on-accent);
+  font-size: 14px; font-weight: 600; flex: none;
+}
+.btn .bar { background: var(--on-accent); opacity: .85; }
+.btn.outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.outline .bar { background: var(--accent); opacity: .7; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost .bar { background: var(--bar-strong); opacity: 1; }
+.btn.danger { background: var(--err); }
+.btn.sm { height: 26px; padding: 0 10px; border-radius: 7px; font-size: 12px; }
+.btn.block { display: flex; justify-content: center; width: 100%; height: 42px; }
+
+/* ---------- 表單 ---------- */
+.field { display: flex; flex-direction: column; gap: 7px; }
+.input, .select {
+  height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+}
+.select { gap: 8px; height: 30px; padding: 0 10px; }
+.input.focus { border: 1.5px solid var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.input.error { border: 1.5px solid var(--err); }
+.textarea { height: 88px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; display: flex; flex-direction: column; gap: 8px; }
+.check { width: 13px; height: 13px; border: 1.5px solid var(--bar-strong); border-radius: 3px; flex: none; }
+.check.on { background: var(--accent); border-color: var(--accent); }
+.radio { width: 14px; height: 14px; border: 1.5px solid var(--bar-strong); border-radius: 50%; flex: none; }
+.radio.on { border: 4px solid var(--accent); }
+.toggle { width: 32px; height: 18px; border-radius: 99px; background: var(--bar-strong); position: relative; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); }
+.toggle.on { background: var(--accent); }
+.toggle.on::after { left: 16px; }
+
+/* ---------- 狀態標籤 ---------- */
+.chip {
+  --c: var(--neutral);
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
+  border-radius: 99px; font-size: 11.5px; font-weight: 500; white-space: nowrap;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  flex: none; align-self: flex-start;
+}
+.row > .chip { align-self: center; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.chip.ok { --c: var(--ok); } .chip.warn { --c: var(--warn); } .chip.err { --c: var(--err); }
+.chip.info { --c: var(--info); } .chip.none { --c: var(--neutral); } .chip.accent { --c: var(--accent); }
+.chip.nodot::before { display: none; }
+/* 篩選用的大標籤 */
+.chip.big { height: 28px; padding: 0 12px; font-size: 12.5px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.chip.big.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chip.big.on::before { display: none; }
+
+/* ---------- 分頁、切換 ---------- */
+.tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--line); flex: none; }
+.tab { padding: 0 2px 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tab.on { border-bottom: 2.5px solid var(--accent); color: var(--text); }
+.tab.on .bar { background: var(--accent); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.seg span { min-width: 34px; height: 28px; padding: 0 8px; display: grid; place-items: center; }
+.seg span.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.seg span > i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--muted); }
+.seg span.on > i { border-color: var(--accent); }
+
+/* ---------- 側欄導覽 ---------- */
+.sidebar {
+  width: var(--sidebar-w, 210px); flex: none; background: var(--surface-2);
+  border-right: 1px solid var(--line); padding: 18px 14px;
+  display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+}
+.sidebar.card-style { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.nav-group { margin: 14px 10px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; flex: none; }
+.nav-item .icon.sm { background: var(--bar-strong); }
+.nav-item.active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.nav-item.active .icon.sm, .nav-item.active .bar { background: var(--accent); }
+.nav-item.outlined.active { border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* ---------- 表格 ---------- */
+/* 用法：<div class="table" style="--tpl: 2fr 1fr 1fr 100px"> 每一列 <div class="tr">…
+   列高可用 --row-h、表頭高度用 --head-h 調整 */
+.table { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); flex: none; }
+.tr {
+  display: grid; grid-template-columns: var(--tpl, repeat(4, 1fr)); align-items: center;
+  gap: 16px; height: var(--row-h, 46px); padding: 0 16px; border-top: 1px solid var(--line);
+}
+.tr:first-child { border-top: 0; }
+.tr.th { height: var(--head-h, 38px); background: var(--surface-2); }
+.tr.selected { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.tr.err { background: color-mix(in srgb, var(--err) 6%, var(--surface)); }
+.tr.warn { background: color-mix(in srgb, var(--warn) 6%, var(--surface)); }
+.tr > * { min-width: 0; }
+.tr > .chip, .tr > .btn, .tr > .more { justify-self: start; align-self: center; }
+.td { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* 有直線格線的表格：<div class="table lined"> ；加 center 讓內容置中 */
+.table.lined { border-color: var(--bar-strong); }
+.table.lined .tr { gap: 0; padding: 0; border-top-color: var(--bar-strong); }
+.table.lined .tr > * { height: 100%; display: flex; align-items: center; padding: 0 14px; border-left: 1px solid var(--bar-strong); overflow: hidden; }
+.table.lined .tr > *:first-child { border-left: 0; }
+.table.lined.center .tr > * { justify-content: center; }
+/* 表格比外框寬時，超出的欄位會被切掉（照原截圖呈現時使用） */
+
+/* ---------- 線條圖示（用 MK.icon("名稱") 產生） ---------- */
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 對話框 ---------- */
+.modal-layer {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--canvas-a) 55%, transparent);
+  backdrop-filter: blur(1.5px);
+}
+.dark .modal-layer { background: rgba(0, 0, 0, .5); }
+.modal { width: 440px; padding: 22px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+
+/* ---------- 編號標記 ①②③ ---------- */
+/* 用 mockup.js 的 MK.note() 放置，網址加 notes=0 就會隱藏 */
+.note {
+  position: absolute; z-index: 10; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--note); color: #fff; font: 700 13px/24px var(--font-sans); text-align: center;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--note) 25%, transparent);
+}
+.outline-note { position: absolute; z-index: 9; border: 2px dashed var(--note); border-radius: 12px; pointer-events: none; }
+.hide-notes .note, .hide-notes .outline-note { display: none; }

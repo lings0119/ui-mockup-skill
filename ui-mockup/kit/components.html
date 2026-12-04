@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>零件總覽（桌面）</title>
+<!-- 零件總覽：列出 mockup.css 所有桌面零件，畫新圖時可以來這裡查用法。
+     網址參數：?t=light 或 ?t=dark；?notes=0 隱藏標記 -->
+<link rel="stylesheet" href="theme.example.css" />
+<link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+<!-- 視窗外的標籤列：.stage-tag 留空會自動填 Before / After -->
+<div class="stage-head"><span class="stage-tag"></span><span class="stage-name">Components</span></div>
+<div class="window">
+  <div class="chrome"><div class="dots"><i></i><i></i><i></i></div></div>
+
+  <div class="split">
+    <!-- 側欄 -->
+    <aside class="sidebar">
+      <div class="row" style="padding:0 10px 10px"><span class="avatar sm"></span><span class="bar text" style="width:70px"></span></div>
+      <div class="nav-item active" id="nav"><span class="icon sm"></span><span class="bar" style="width:72px"></span></div>
+      <div class="nav-item"><span class="icon sm"></span><span class="bar strong" style="width:58px"></span></div>
+      <div class="nav-item"><span class="icon sm"></span><span class="bar strong" style="width:84px"></span></div>
+      <div class="nav-item"><span class="icon sm"></span><span class="bar strong" style="width:64px"></span></div>
+      <div class="nav-group"><span class="bar" style="width:40px"></span></div>
+      <div class="nav-item"><span class="icon sm"></span><span class="bar strong" style="width:76px"></span></div>
+      <div class="nav-item"><span class="icon sm"></span><span class="bar strong" style="width:52px"></span></div>
+    </aside>
+
+    <div class="content">
+      <!-- 標題列 -->
+      <div class="row">
+        <span class="h-title">頁面標題</span>
+        <span class="grow"></span>
+        <span class="btn ghost"><span class="bar" style="width:44px"></span></span>
+        <span class="btn">+ <span class="bar" style="width:56px"></span></span>
+      </div>
+
+      <!-- 分頁 -->
+      <div class="tabs">
+        <span class="tab on">全部</span><span class="tab">進行中</span><span class="tab">已完成</span>
+      </div>
+
+      <!-- 工具列 -->
+      <div class="row">
+        <div class="input" style="width:240px"><span class="icon-search"></span><span class="bar" style="width:110px"></span></div>
+        <span class="filter-icon" id="filter"><i></i><i></i><i></i></span>
+        <span class="grow"></span>
+        <div class="select"><span class="bar strong" style="width:50px"></span><span class="caret">⌄</span></div>
+        <div class="seg"><span class="on"><i></i></span><span><i></i></span></div>
+      </div>
+
+      <!-- 標籤 -->
+      <div class="row" style="gap:8px">
+        <span class="chip big on">全部 12</span>
+        <span class="chip big ok">正常 8</span>
+        <span class="chip big warn">處理中 2</span>
+        <span class="chip big err">錯誤 1</span>
+        <span class="chip big none">未設定 1</span>
+        <span class="grow"></span>
+        <span class="chip ok">正常</span><span class="chip warn">處理中</span><span class="chip err">錯誤</span><span class="chip info">資訊</span><span class="chip none">未設定</span>
+      </div>
+
+      <!-- 卡片 -->
+      <div class="grid" id="cards">
+        <div class="card err" id="card-err">
+          <div class="row top"><span class="avatar"></span><div class="col grow"><span class="bar text" style="width:80px"></span><span class="chip err">錯誤</span></div><span class="more"><i></i><i></i><i></i></span></div>
+          <div class="col"><span class="bar err" style="width:220px"></span><span class="bar err" style="width:140px"></span></div>
+        </div>
+        <div class="card">
+          <div class="row top"><span class="avatar"></span><div class="col grow"><span class="bar text" style="width:96px"></span><span class="chip ok">正常</span></div><span class="more"><i></i><i></i><i></i></span></div>
+          <div class="col"><span class="bar" style="width:210px"></span><span class="bar" style="width:150px"></span></div>
+        </div>
+        <div class="card selected">
+          <div class="row top"><span class="icon"></span><div class="col grow"><span class="bar text" style="width:70px"></span><span class="bar" style="width:110px"></span></div><span class="check on"></span></div>
+          <div class="row"><span class="tagpill" style="width:40px"></span><span class="tagpill" style="width:52px"></span><span class="grow"></span><span class="btn sm outline"><span class="bar" style="width:30px"></span></span></div>
+        </div>
+      </div>
+
+      <!-- 線條圖示：MK.icon("名稱") -->
+      <div class="row" id="icons" style="gap:10px;color:var(--muted)"></div>
+
+      <!-- 表格（另有 class="table lined center" 的直線格線版本） -->
+      <div class="table" style="--tpl: 28px 2fr 1fr 1fr 90px" id="table">
+        <div class="tr th"><span class="check"></span><span class="bar strong" style="width:60px"></span><span class="bar strong" style="width:40px"></span><span class="bar strong" style="width:48px"></span><span></span></div>
+        <div class="tr"><span class="check"></span><div class="td"><span class="avatar sm round"></span><span class="bar strong" style="width:130px"></span></div><span class="chip ok">正常</span><span class="bar" style="width:70px"></span><span class="more"><i></i><i></i><i></i></span></div>
+        <div class="tr selected"><span class="check on"></span><div class="td"><span class="avatar sm round"></span><span class="bar strong" style="width:100px"></span></div><span class="chip warn">處理中</span><span class="bar" style="width:56px"></span><span class="more"><i></i><i></i><i></i></span></div>
+        <div class="tr err"><span class="check"></span><div class="td"><span class="avatar sm round"></span><span class="bar strong" style="width:118px"></span></div><span class="chip err">錯誤</span><span class="bar" style="width:64px"></span><span class="more"><i></i><i></i><i></i></span></div>
+      </div>
+
+      <!-- 表單 -->
+      <div class="row top" style="gap:16px">
+        <div class="field grow"><span class="bar strong" style="width:50px"></span><div class="input focus"><span class="bar" style="width:120px"></span></div></div>
+        <div class="field grow"><span class="bar strong" style="width:62px"></span><div class="input error"><span class="bar" style="width:90px"></span></div><span class="bar err" style="width:140px"></span></div>
+        <div class="col" style="gap:12px;padding-top:4px">
+          <div class="row"><span class="toggle on"></span><span class="bar" style="width:60px"></span></div>
+          <div class="row"><span class="radio on"></span><span class="bar" style="width:48px"></span><span class="radio"></span><span class="bar" style="width:48px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="mockup.js"></script>
+<script>
+  document.getElementById("icons").innerHTML = MK.iconNames.map(n => MK.icon(n, 22)).join("");
+  MK.note(1, "#filter", { corner: "tr", dx: 16, dy: -6 });
+  MK.note(2, "#card-err");
+  MK.outline("#table");
+  MK.note(3, "#table");
+</script>
+</body>
+</html>
