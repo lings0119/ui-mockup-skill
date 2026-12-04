@@ -131,3 +131,10 @@ Python 沒安裝好。Windows 請重新安裝，並勾選 **Add Python to PATH**
 **Q：可以把這個 skill 分享給別人嗎？**
 可以，直接把 `ui-mockup` 資料夾壓縮傳給對方。
 你的截圖、案例和配色都放在你自己的 `mockups/` 裡，不會被一起分享出去。
+
+---
+
+## 授權
+
+CC BY-NC 4.0（創用 CC 姓名標示-非商業性 4.0 國際）：可以自由使用、分享和修改，但要標註原作者（lings0119），而且不能用於商業目的。
+授權條款全文：https://creativecommons.org/licenses/by-nc/4.0/legalcode.zh-hant
